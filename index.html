@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>وجود: نسختك الرقمية (prototype)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #06080c;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      }
+
+      /* The stage has the kiosk's shape: a portrait 9:16 screen. On a laptop
+         it stands in the middle of the window; on the kiosk it fills it. */
+      .stage {
+        position: relative;
+        width: min(100vw, calc(100vh * 9 / 16));
+        height: min(100vh, calc(100vw * 16 / 9));
+        overflow: hidden;
+        background: #000;
+        container-type: size;
+      }
+
+      /* ?fill in the address: use the whole window, whatever its shape. */
+      .stage.fill {
+        width: 100vw;
+        height: 100vh;
+      }
+
+      #view {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Dark bands behind the words, so they stay readable over the figure. */
+      .stage::before,
+      .stage::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        pointer-events: none;
+      }
+
+      .stage::before {
+        top: 0;
+        height: 38cqh;
+        background: linear-gradient(rgb(0 0 0 / 0.82), rgb(0 0 0 / 0));
+      }
+
+      .stage::after {
+        bottom: 0;
+        height: 24cqh;
+        background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.86));
+      }
+
+      .brand,
+      .headline,
+      .tagline {
+        position: absolute;
+        z-index: 1;
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .brand {
+        top: 4cqh;
+        left: 7cqmin;
+        font-size: 4.4cqmin;
+      }
+
+      .headline {
+        top: 12cqh;
+        inset-inline: 0;
+        font-size: 8.4cqmin;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      .tagline {
+        bottom: 5.5cqh;
+        inset-inline: 0;
+        font-size: 4.6cqmin;
+        line-height: 1.55;
+        text-align: center;
+      }
+
+      .headline span,
+      .tagline span {
+        display: block;
+      }
+
+      .headline .accent {
+        color: #7cc4f8;
+      }
+
+      .tagline .accent {
+        color: #58c8d8;
+      }
+
+      @supports (background-clip: text) or (-webkit-background-clip: text) {
+        .tagline .accent {
+          display: table; /* shrink to the words so the gradient spans them */
+          margin-inline: auto;
+          color: transparent;
+          background: linear-gradient(90deg, #36d6b0, #5aa9f0);
+          -webkit-background-clip: text;
+          background-clip: text;
+        }
+      }
+
+      /* The developer's line: frame rate, model time, camera size. It sits in
+         the window's corner, beside the stage on a laptop. Key I hides it. */
+      .status {
+        position: fixed;
+        z-index: 2;
+        left: 10px;
+        bottom: 8px;
+        max-width: min(34ch, calc(100vw - 20px));
+        margin: 0;
+        color: rgb(255 255 255 / 0.6);
+        font: 11px/1.5 ui-monospace, Consolas, monospace;
+        text-align: left;
+      }
+
+      /* The camera's picture is never shown: the page only reads its frames. */
+      #camera {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <canvas id="view" aria-hidden="true"></canvas>
+      <p class="brand">وجود</p>
+      <h1 class="headline">
+        <span>تعرّفت على</span>
+        <span class="accent">نسختك الرقمية؟</span>
+      </h1>
+      <p class="tagline">
+        <span>وجودك الرقمي،</span>
+        <span class="accent">امتداد لوجودك الحقيقي.</span>
+      </p>
+    </main>
+    <p class="status" id="status" dir="ltr" lang="en">Starting…</p>
+    <video id="camera" playsinline muted></video>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
